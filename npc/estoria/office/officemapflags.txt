@@ -1,0 +1,8 @@
+main_office	mapflag	nowarp
+main_office	mapflag	nobranch
+main_office	mapflag	noteleport
+main_office	mapflag	novending
+main_office	mapflag	nochat
+main_office	mapflag	noicewall
+main_office	mapflag	nomemo
+main_office	mapflag	monster_noteleport

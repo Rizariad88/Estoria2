@@ -1,0 +1,100 @@
+// client.conf
+// Valid range of dyes and styles on the client.
+min_hair_style: 0
+max_hair_style: 50
+min_hair_color: 0
+max_hair_color: 251
+min_cloth_color: 0 
+max_cloth_color: 500
+min_body_style: 0
+max_body_style: 1
+
+//================monster.conf================
+// The HP rate of MVPs. (Note 2)
+mvp_hp_rate: 100
+
+//================exp.conf================
+// Rate at which exp. is given. (Note 2)
+base_exp_rate: 20000
+
+// Rate at which job exp. is given. (Note 2)
+job_exp_rate: 20000
+
+// Turn this on to allow a player to level up more than once from a kill. (Note 1)
+multi_level_up: yes
+
+// Allow multi level up until a certain level?
+// This only triggers if multi_level_up is enabled.
+// Default: 0 (Unlimited)
+multi_level_up_base: 150
+multi_level_up_job: 0
+
+// MVP bonus exp rate. (Note 2)
+mvp_exp_rate: 100
+
+// Rate of base/job exp given by NPCs. (Note 2)
+quest_exp_rate: 100
+
+//================drops.conf================
+// Item drop rates (Note 2)
+
+// The rate the common items are dropped (Items that are in the ETC tab, besides card)
+item_rate_common: 1000
+item_rate_common_boss: 1000
+item_rate_common_mvp: 1000
+item_drop_common_min: 1
+item_drop_common_max: 10000
+
+// The rate healing items are dropped (items that restore HP or SP)
+item_rate_heal: 1000
+item_rate_heal_boss: 1000
+item_rate_heal_mvp: 1000
+item_drop_heal_min: 1
+item_drop_heal_max: 10000
+
+// The rate at which usable items (in the item tab) other then healing items are dropped.
+item_rate_use: 1000
+item_rate_use_boss: 1000
+item_rate_use_mvp: 1000
+item_drop_use_min: 1
+item_drop_use_max: 10000
+
+// The rate at which equipment is dropped.
+item_rate_equip: 1000
+item_rate_equip_boss: 1000
+item_rate_equip_mvp: 1000
+item_drop_equip_min: 1
+item_drop_equip_max: 10000
+
+// The rate at which cards are dropped
+item_rate_card: 1000
+item_rate_card_boss: 100
+item_rate_card_mvp: 100
+item_drop_card_min: 1
+item_drop_card_max: 10000
+
+// The rate adjustment for the MVP items that the MVP gets directly in their inventory
+// Mode: 0 - official order, 1 - random order, 2 - all items
+item_rate_mvp: 100
+item_drop_mvp_min: 1
+item_drop_mvp_max: 10000
+item_drop_mvp_mode: 0
+
+// The rate adjustment for card-granted item drops.
+item_rate_adddrop: 100
+item_drop_add_min: 1
+item_drop_add_max: 10000
+
+// Rate adjustment for Treasure Box drops (these override all other modifiers)
+item_rate_treasure: 100
+item_drop_treasure_min: 1
+item_drop_treasure_max: 10000
+
+// Make broadcast ** Player1 won Pupa's Pupa Card (chance 0.01%) ***
+// This can be set to any value between 0~10000.
+// Note: It also announces STEAL skill usage with rare items
+// 0 = don't show announces at all
+// 1 = show announces for 0.01% drop chance items
+// 333 = show announces for 3.33% or lower drop chance items
+// 10000 = show announces for all items
+rare_drop_announce: 50

@@ -1,0 +1,11 @@
+-	itemshop	MVPTokenShop#main	-1,40005,12208:10,12214:10,12210:25,6240:20,6241:20,7620:20,7619:20,12913:15,12914:15,12916:15,7776:75
+main_office,216,202,3	script	MVP Token Vendor#hq	877,{
+	disable_items;
+	callshop "MVPTokenShop#main",1;
+}
+
+-	itemshop	EventTokenShop#main	-1,40006,12208:25,12214:25,12210:50,6240:50,6241:50,7620:50,7619:50,12913:50,12914:50,12916:50
+main_office,216,198,3	script	Event Token Vendor#hq	879,{
+	disable_items;
+	callshop "EventTokenShop#main",1;
+}

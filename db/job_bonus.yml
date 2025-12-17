@@ -1,0 +1,38 @@
+###########################################################################
+# Job bonus Database
+###########################################################################
+#
+# Job bonus Settings
+#
+###########################################################################
+# - Job : Use constant JOB_* from src/map/script_constants.hpp
+#   Script : Script like used for items
+#
+#   OR
+#
+# - Char : Put a char ID to give him specials bonus
+#   Script : Script like used for items
+#
+#   OR
+#
+# - Account : Put an account ID to give to all his chars specials bonus
+#   Script : Script like used for items
+###########################################################################
+
+Header:
+  Type: JOB_BONUS
+  Version: 1
+
+Body:
+  - Id: 0
+    Char: 150000
+    Script: bonus bAutoLife,10000; bonus bKeepBuffs;
+  - Id: 1
+    Char: 150004
+    Script: bonus bAutoLife,10000; bonus bKeepBuffs;
+  - Id: 2
+    Char: 150020
+    Script: bonus bAutoLife,10000; bonus bInterrupt,10000;
+  - Id: 3
+    Char: 150028
+    Script:  bonus bDeath,10000;

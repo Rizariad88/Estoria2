@@ -1,0 +1,182 @@
+//===== rAthena Script =======================================
+//= Collection
+//===== By: ==================================================
+//= Shakto
+//===== Current Version: =====================================
+//= 1.0
+//===== Compatible With: =====================================
+//= rAthena Project
+//===== Description: =========================================
+//= Collection system of item with bonus
+//===== Additional Comments: =================================
+//= 1.0 Initial script.
+//============================================================
+
+// NPC Collection Storage - pagination conditionnelle
+prontera,167,189,1	script	Collection#custom_collection	122,{
+
+	// parametres
+	.@per_page = 7;
+	.@page = 1;
+	.@text$ = "";
+
+MAIN_MENU:
+	menu "Check my collection",PLAYER_VIEW,"Check the collection list",DB_VIEW,"Storage",STORAGE_O,"Exit",END_NPC;
+
+STORAGE_O:
+	.@zeny = 120; // Cost to open the collection windows
+	.@mode = 0;
+
+	if (.@zeny && Zeny < .@zeny) {
+		mes "You need 120 zeny to open the master storage.";
+		emotion ET_MONEY;
+		close2;
+		cutin "", 255;
+		end;
+	}
+	
+	if (.@zeny)
+		Zeny -= .@zeny;
+
+	openstorage2(51,STOR_MODE_PUT);
+	end;
+
+PLAYER_VIEW:
+	// recuperer le total d'elements du joueur
+	.@player_total = player_collection_size();
+
+	// si aucun element, afficher la page (builtin s'en chargera) et proposer uniquement Back
+	if (.@player_total <= 0) {
+		mes player_collection_page(.@page);
+
+		.@choice = select("Back");
+		clear;
+		goto MAIN_MENU;
+	}
+
+	// calcul du nombre total de pages (entier)
+	.@player_total_pages = (.@player_total + .@per_page - 1) / .@per_page;
+	if (.@player_total_pages < 1) .@player_total_pages = 1;
+
+	// clamp de la page
+	if (.@page > .@player_total_pages) .@page = .@player_total_pages;
+	if (.@page < 1) .@page = 1;
+
+	// afficher la page
+	mes player_collection_page(.@page);
+
+	// determiner quelles options proposer
+	.@has_prev = 0;
+	.@has_next = 0;
+	if (.@page > 1) .@has_prev = 1;
+	if (.@page < .@player_total_pages) .@has_next = 1;
+
+	// construire le menu de navigation selon les disponibilites
+	if (.@has_prev == 1 && .@has_next == 1) {
+		.@choice = select("Previous","Next","Back");
+		clear;
+		if (.@choice == 1) {
+			.@page = .@page - 1;
+			goto PLAYER_VIEW;
+		} else if (.@choice == 2) {
+			.@page = .@page + 1;
+			goto PLAYER_VIEW;
+		} else {
+			goto MAIN_MENU;
+		}
+	} else if (.@has_prev == 1 && .@has_next == 0) {
+		.@choice = select("Previous","Back");
+		clear;
+		if (.@choice == 1) {
+			.@page = .@page - 1;
+			goto PLAYER_VIEW;
+		} else {
+			goto MAIN_MENU;
+		}
+	} else if (.@has_prev == 0 && .@has_next == 1) {
+		.@choice = select("Next","Back");
+		clear;
+		if (.@choice == 1) {
+			.@page = .@page + 1;
+			goto PLAYER_VIEW;
+		} else {
+			goto MAIN_MENU;
+		}
+	} else {
+		// ni prev ni next (page unique)
+		.@choice = select("Back");
+		clear;
+		goto MAIN_MENU;
+	}
+
+DB_VIEW:
+	// recuperer le total d'elements de la DB
+	.@db_total = db_collection_size();
+
+	// si aucun element, afficher la page et proposer uniquement Back
+	if (.@db_total <= 0) {
+		mes db_collection_page(.@page);
+
+		.@choice = select("Back");
+		clear;
+		goto MAIN_MENU;
+	}
+
+	// calcul du nombre total de pages
+	.@db_total_pages = (.@db_total + .@per_page - 1) / .@per_page;
+	if (.@db_total_pages < 1) .@db_total_pages = 1;
+
+	// clamp de la page
+	if (.@page > .@db_total_pages) .@page = .@db_total_pages;
+	if (.@page < 1) .@page = 1;
+
+	// afficher la page
+	mes db_collection_page(.@page);
+
+	// determiner prev/next disponibles
+	.@has_prev = 0;
+	.@has_next = 0;
+	if (.@page > 1) .@has_prev = 1;
+	if (.@page < .@db_total_pages) .@has_next = 1;
+
+	// menu de navigation adapte
+	if (.@has_prev == 1 && .@has_next == 1) {
+		.@choice = select("Previous","Next","Back");
+		clear;
+		if (.@choice == 1) {
+			.@page = .@page - 1;
+			goto DB_VIEW;
+		} else if (.@choice == 2) {
+			.@page = .@page + 1;
+			goto DB_VIEW;
+		} else {
+			goto MAIN_MENU;
+		}
+	} else if (.@has_prev == 1 && .@has_next == 0) {
+		.@choice = select("Previous","Back");
+		clear;
+		if (.@choice == 1) {
+			.@page = .@page - 1;
+			goto DB_VIEW;
+		} else {
+			goto MAIN_MENU;
+		}
+	} else if (.@has_prev == 0 && .@has_next == 1) {
+		.@choice = select("Next","Back");
+		clear;
+		if (.@choice == 1) {
+			.@page = .@page + 1;
+			goto DB_VIEW;
+		} else {
+			goto MAIN_MENU;
+		}
+	} else {
+		.@choice = select("Back");
+		clear;
+		goto MAIN_MENU;
+	}
+
+END_NPC:
+	close;
+	end;
+}

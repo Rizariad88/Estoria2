@@ -1,0 +1,5 @@
+//Add map to enable collection bonus only on those maps
+// It needs also to have the feature.collection_mapflag to on in feature.conf
+
+//testing
+prontera	mapflag	collection

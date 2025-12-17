@@ -1,0 +1,11 @@
+prontera,144,195,0	warp	office#entrance1	2,2,main_office,199,180
+main_office,199,177,0	warp	office#entrance2	2,2,prontera,136,186
+main_office,174,206,0	warp	office#downstairs1	2,2,main_office,166,115
+main_office,166,118,0	warp	office#downstairs2	2,2,main_office,174,203
+main_office,166,206,0	warp	office#upstairs1	2,2,main_office,70,291
+main_office,70,294,0	warp	office#upstairs2	2,2,main_office,166,203
+main_office,62,294,0	warp	office#upstairs3	2,2,main_office,174,291
+main_office,174,294,0	warp	office#upstairs4	2,2,main_office,62,291
+main_office,166,294,0	warp	office#upstairs5	2,2,main_office,278,291
+main_office,278,294,0	warp	office#upstairs6	2,2,main_office,166,291
+

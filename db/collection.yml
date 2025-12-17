@@ -1,0 +1,24 @@
+###########################################################################
+# Collection bonus Database by Shakto
+###########################################################################
+# - Item                    Item name
+#   Bonus                   Bonus given by the item showed to the player in the npc
+#   Script                  Script to execute when the collection is complete. (Default: null)
+###########################################################################
+
+Header:
+  Type: COLLECTION_BONUS
+  Version: 1
+
+Body:
+  - Item: Poring_Card
+    Amount: 1
+    Script: |
+      bonus bAllStats,5;
+  - Item: Fabre_Card
+    Script: |
+      bonus bAllStats,10;
+  - Item: Jellopy
+    Bonus: "All stats +50"
+    Script: |
+      bonus bAllStats,30;

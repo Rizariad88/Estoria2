@@ -1,0 +1,62 @@
+//============================ EMPERIUM ============================
+aldeg_cas02,213,23,0	shop	#Hiddenaldeg_cas02	-1,909:1000
+aldeg_cas03,205,31,0	shop	#Hiddenaldeg_cas03	-1,909:1000
+aldeg_cas04,36,217,0	shop	#Hiddenaldeg_cas04	-1,909:1000
+aldeg_cas05,27,101,0	shop	#Hiddenaldeg_cas05	-1,909:1000
+gefg_cas01,197,181,0	shop	#Hiddengefg_cas01	-1,909:1000
+gefg_cas02,176,178,0	shop	#Hiddengefg_cas02	-1,909:1000
+gefg_cas03,244,166,0	shop	#Hiddengefg_cas03	-1,909:1000
+gefg_cas04,174,177,0	shop	#Hiddengefg_cas04	-1,909:1000
+gefg_cas05,194,184,0	shop	#Hiddengefg_cas05	-1,909:1000
+payg_cas01,139,139,0	shop	#Hiddenpayg_cas01	-1,909:1000
+payg_cas02,38,25,0	shop	#Hiddenpayg_cas02	-1,909:1000
+payg_cas03,269,265,0	shop	#Hiddenpayg_cas03	-1,909:1000
+payg_cas04,270,28,0	shop	#Hiddenpayg_cas04	-1,909:1000
+payg_cas05,30,30,0	shop	#Hiddenpayg_cas05	-1,909:1000
+prtg_cas01,197,197,0	shop	#Hiddenprtg_cas01	-1,909:1000
+prtg_cas02,157,174,0	shop	#Hiddenprtg_cas02	-1,909:1000
+prtg_cas03,16,220,0	shop	#Hiddenprtg_cas03	-1,909:1000
+prtg_cas04,291,14,0	shop	#Hiddenprtg_cas04	-1,909:1000
+prtg_cas05,266,266,0	shop	#Hiddenprtg_cas05	-1,909:1000
+arug_cas01,87,219,0	shop	#Hiddenarug_cas01	-1,909:1000
+arug_cas02,89,256,0	shop	#Hiddenarug_cas02	-1,909:1000
+arug_cas03,141,293,0	shop	#Hiddenarug_cas03	-1,909:1000
+arug_cas04,141,293,0	shop	#Hiddenarug_cas04	-1,909:1000
+arug_cas05,141,293,0	shop	#Hiddenarug_cas05	-1,909:1000
+schg_cas01,120,272,0	shop	#Hiddenschg_cas01	-1,909:1000
+schg_cas02,162,193,0	shop	#Hiddenschg_cas02	-1,909:1000
+schg_cas03,338,202,0	shop	#Hiddenschg_cas03	-1,909:1000
+schg_cas04,120,272,0	shop	#Hiddenschg_cas04	-1,909:1000
+schg_cas05,120,272,0	shop	#Hiddenschg_cas05	-1,909:1000
+
+//============================ Guardian Stone ============================
+arug_cas01,211,234,0	shop	#HiddenGuardian1	-1,909:1000
+arug_cas01,308,189,0	shop	#HiddenGuardian2	-1,909:1000
+arug_cas02,33,168,0	shop	#HiddenGuardian3	-1,909:1000
+arug_cas02,245,168,0	shop	#HiddenGuardian4	-1,909:1000
+arug_cas03,65,171,0	shop	#HiddenGuardian5	-1,909:1000
+arug_cas03,212,149,0	shop	#HiddenGuardian6	-1,909:1000
+arug_cas04,65,171,0	shop	#HiddenGuardian7	-1,909:1000
+arug_cas04,212,149,0	shop	#HiddenGuardian8	-1,909:1000
+arug_cas05,65,171,0	shop	#HiddenGuardian9	-1,909:1000
+arug_cas05,212,149,0	shop	#HiddenGuardian10	-1,909:1000
+schg_cas01,27,36,0	shop	#HiddenGuardian11	-1,909:1000
+schg_cas01,208,75,0	shop	#HiddenGuardian12	-1,909:1000
+schg_cas02,231,57,0	shop	#HiddenGuardian13	-1,909:1000
+schg_cas02,335,231,0	shop	#HiddenGuardian14	-1,909:1000
+schg_cas03,242,309,0	shop	#HiddenGuardian15	-1,909:1000
+schg_cas03,376,250,0	shop	#HiddenGuardian16	-1,909:1000
+schg_cas04,27,36,0	shop	#HiddenGuardian17	-1,909:1000
+schg_cas04,208,75,0	shop	#HiddenGuardian18	-1,909:1000
+schg_cas05,27,36,0	shop	#HiddenGuardian19	-1,909:1000
+schg_cas05,208,75,0	shop	#HiddenGuardian20	-1,909:1000
+
+pvp_y_7-2,123,146,4	script	Selector Test	629,{
+	menu "Spawn",-,"No",-;
+	if (@menu == 2)
+		disablenpc "#Hidden";
+	else {
+		enablenpc "#Hidden";
+	}
+	end;
+}

@@ -1,0 +1,139 @@
+prontera,148,198,3	shop	Tool Dealer#estoria	11099,663:1000,505:12000,523:250,1065:300,506:500,601:500,525:1250,602:2000,717:2500,716:2500,715:2500,645:5000,656:5500,657:12000,610:30000
+
+
+npc_in,24,113,5	script	Item Quest#1	11082,{
+end;
+OnInit:
+    setunittitle (getnpcid(0), "[Officer]");
+    end;
+}
+npc_in,39,113,4	script	Item Quest#2	11083,{
+end;
+OnInit:
+    setunittitle (getnpcid(0), "[Officer]");
+    end;
+
+}
+
+npc_in,10,105,5	script	Shop#1	11084,{
+end;
+OnInit:
+    setunittitle (getnpcid(0), "[Officer]");
+    end;
+}
+
+main_office,112,290,4	script	Weapon & Ammunition#Estoria	11085,{
+	while (1) {
+		switch(select("^FF0000Sell Items^000000:Weapons:Ammunition")) {
+			case 1: callshop "Toools", 2; end;
+
+			case 2: // Weapons Menu
+				set .@loop,1;
+				while (.@loop) {
+					switch(select("Axes:Books:Bows:Daggers:Fuuma Shurikens:Guns:Instruments:Katars:Knuckles:Maces:Swords:Spears:Staves & Rods:Whips:^8f8f8fPrevious Menu^000000")) {
+						case 1: callshop "Axe#Estoria",1; end;
+						case 2: callshop "Book#Estoria",1; end;
+						case 3: callshop "Bow#Estoria",1; end;
+						case 4: callshop "Dagger#Estoria",1; end;
+						case 5: callshop "Fuuma Shuriken#Estoria",1; end;
+						case 6: callshop "Gun#Estoria",1; end;
+						case 7: callshop "Instrument#Estoria",1; end;
+						case 8: callshop "Katar#Estoria",1; end;
+						case 9: callshop "Knuckle#Estoria",1; end;
+						case 10: callshop "Mace#Estoria",1; end;
+						case 11: callshop "Sword#Estoria",1; end;
+						case 12: callshop "Spear#Estoria",1; end;
+						case 13: callshop "Staff#Estoria",1; end;
+						case 14: callshop "Whip#Estoria",1; end;
+						case 15: set .@loop,0; continue; // Return to Main Menu
+					}
+				}
+				break; // Ensure exit from submenu
+
+			case 3: // Ammunition Menu
+				set .@loop,1;
+				while (.@loop) {
+					switch(select("Arrows:Bullets:Cannon Balls:Shurikens & Kunais:^8f8f8fPrevious Menu^000000")) {
+						case 1: callshop "Arrow#Estoria",1; end;
+						case 2: callshop "Bullet#Estoria",1; end;
+						case 3: callshop "Cannon Ball#Estoria",1; end;
+						case 4: callshop "ShurikensKunai#Estoria",1; end;
+						case 5: set .@loop,0; continue; // Return to Main Menu
+					}
+				}
+				break; // Ensure exit from submenu
+		}
+	}
+OnInit:
+	setunittitle(getnpcid(0),"[Shop]");
+	end;
+}
+
+
+main_office,112,286,4	script	Job Trader#3	11086,{
+	switch(select("^FF0000Sell Items^000000:Alchemy:Poison Craft:Rune Craft:Smithing:Wizardry & Sorcery:Other")) {
+		case 1: callshop "Toools", 2; end;
+		case 2: callshop "Alchemist#Estoria", 1; end;
+		case 3: callshop "Poison#Estoria", 1; end;
+		case 4: callshop "RuneKnight#Estoria", 1; end;
+		case 5: callshop "Blacksmith#Estoria", 1; end;
+		case 6: callshop "Magic#Estoria", 1; end;
+		case 7: callshop "Other#Estoria", 1; end;
+	}
+OnInit:
+	setunittitle(getnpcid(0),"[Shop]");
+	end;
+}
+
+npc_in,53,105,3	script	Shop#4	11087,{
+end;
+OnInit:
+    setunittitle (getnpcid(0), "[Officer]");
+    end;
+}
+
+npc_in,53,102,3	script	Shop#5	11088,{
+end;
+OnInit:
+    setunittitle (getnpcid(0), "[Officer]");
+    end;
+}
+
+npc_in,53,99,3	script	Shop#6	11089,{
+end;
+OnInit:
+    setunittitle (getnpcid(0), "[Officer]");
+    end;
+}
+/*
+main_office,183,182,5	script	Quest#1	11098,{
+end;
+}
+
+main_office,183,186,5	script	Quest#2	11098,{
+end;
+}
+
+main_office,183,190,5	script	Quest#3	11098,{
+end;
+}
+*/
+npc_in,145,19,3	script	Quest#4	11098,{
+end;
+}
+
+npc_in,118,31,5	script	Quest#5	11098,{
+end;
+}
+
+npc_in,118,27,5	script	Quest#6	11098,{
+end;
+}
+
+npc_in,118,23,5	script	Quest#7	11098,{
+end;
+}
+
+npc_in,118,19,5	script	Quest#8	11098,{
+end;
+}

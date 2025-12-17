@@ -1,0 +1,158 @@
+//===== rAthena Script =======================================
+//= Stormbreaker NPC List
+//===== By: ==================================================
+//= Epoque
+//===== Current Version: =====================================
+//= 1.0
+//===== Compatible With: =====================================
+//= rAthena Project
+//===== Description: =========================================
+//= Contains NPC examples using new script commands
+//============================================================
+
+prontera,148,185,3	script	Inventory Select	629,{
+	mes "[Inventory Select]";
+	mes "What should I ask for?";
+	next;
+	
+	menu "Healing Items",-,"Miscellaneous",-,"Armor",-,"Weapons",-,"Cards",-,"Red, Orange or Yellow Potion",-;
+		
+	setarray @mask_options[0], 0x1, 0x4, 0x8, 0x8, 0x10, 0x1;
+	setarray @equip_options[0], 0, 0, 0x3FD, 0x2, 0, 0;
+	
+	@mask = @mask_options[@menu - 1];
+	@equip = @equip_options[@menu - 1];
+	
+	if (@menu < 6)
+		@selection = inventoryselect(@mask, @equip);
+	else
+		@selection = inventoryselect(@mask, @equip, 501, 502, 503);
+	
+	switch (@selection)
+	{
+		case -1:
+			mes "[Inventory Select]";
+			mes "Ah, you don't have any!";
+			close;
+			
+		case 0:
+			mes "[Inventory Select]";
+			mes "That's a shame!";
+			close;
+			
+		case 1:
+			mes "[Inventory Select]";
+			mes "Congratulations!";
+			mes " ";
+			
+			@name$ = getitemname(@select_id);
+			mes "You selected <ITEM>" + @name$ + "<INFO>" + @select_id + "</INFO></ITEM>!";
+			mes "You have ^000088" + @select_amount + "^000000 of these.";
+			close;
+	}	
+}
+
+prontera,150,185,3	script	Skill Select	616,{
+	mes "[Skill Select]";
+	mes "Please select a magic skill!";
+	next;
+	
+	@skill = skillselect("MG_FIREBOLT", "MG_COLDBOLT", "MG_LIGHTNINGBOLT");
+	
+	switch (@skill)
+	{
+		case -1:
+			mes "[Skill Select]";
+			mes "Whoops!";
+			close;
+			
+		case 0:
+			mes "[Skill Select]";
+			mes "Fine, keep your secrets!";
+			close;
+		
+		case 14:
+			@name$ = "Cold Bolt";
+			break;
+		case 19:
+			@name$ = "Fire Bolt";
+			break;
+		case 20:
+			@name$ = "Lightning Bolt";
+			break;
+			
+		default:
+			mes "[Skill Select]";
+			mes "How did you select ^000088" + @skill + "^000000!?";
+			close;
+	}
+		
+	mes "[Skill Select]";
+	mes "Aha, so you like ^000088" + @name$ + "^000000?";
+	close;
+}
+
+
+prontera,154,185,3,#ShowMe	script	Small Fairy	620,{
+	mes "[Small Fairy]";
+	mes "Oh gosh, you can see me?!";
+	close;
+}
+
+prontera,156,185,3	script	Fairy Trickster	643,{
+	if (#ShowMe) {
+		mes "[Fairy Trickster]";
+		mes "I can make my friend disappear again if you like?!";
+		next;
+		
+		menu "Do your magic!",-,"I'd rather you didn't..",-;
+		
+		if (@menu == 1) {
+			#ShowMe = 0;
+			mes "[Fairy Trickster]";
+			mes "Poof!";
+			close;
+		}
+		
+		mes "[Fairy Trickster]";
+		mes "Well you're no fun!";
+		close;
+	} else {
+		mes "[Fairy Trickster]";
+		mes "My friend is hiding nearby, I bet you can't see him! I know, I can get him to reveal himself just to you if you like?!";
+		next;
+		
+		menu "Yes please!",-,"Umm... no thank you",-;
+		
+		if (@menu == 1) {
+			#ShowMe = 1;
+			
+			mes "[Fairy Trickster]";
+			mes "Ta-daa!!";
+			close;
+		}
+			
+		mes "[Fairy Trickster]";
+		mes "Well, nevermind then!";
+		close;
+	}
+}
+
+prontera,158,185,3	script	Party Monster	637,{
+	mes "[Party Monster]";
+	mes "Spawn a party monster?";
+	next;
+	
+	menu "Yes",-,"No",-;
+	
+	mes "[Party Monster]";
+	
+	if (@menu == 2)
+		mes "Nevermind then!";
+	else {
+		partymonster "prontera",160,180,"Party!",1275,1;
+		mes "Here you go!";
+	}
+	
+	close;
+}

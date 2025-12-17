@@ -1,0 +1,1394 @@
+# This file is a part of rAthena.
+#   Copyright(C) 2021 rAthena Development Team
+#   https://rathena.org - https://github.com/rathena
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <http://www.gnu.org/licenses/>.
+#
+###########################################################################
+# Monster Database
+###########################################################################
+#
+# Monster Settings
+#
+###########################################################################
+# - Id                      Monster ID.
+#   AegisName               Server name to reference the monster in scripts and lookups, should use no spaces.
+#   Name                    Name in English.
+#   JapaneseName            Name in Japanese. (Default: 'Name' value)
+#   Level                   Level. (Default: 1)
+#   Hp                      Total HP. (Default: 1)
+#   Sp                      Total SP. (Default: 1)
+#   BaseExp                 Base experience gained. (Default: 0)
+#   JobExp                  Job experience gained. (Default: 0)
+#   MvpExp                  MVP experience gained. (Default: 0)
+#   Attack                  Minimum attack in pre-renewal and base attack in renewal. (Default: 0)
+#   Attack2                 Maximum attack in pre-renewal and base magic attack in renewal. (Default: 0)
+#   Defense                 Physical defense of the monster, reduces melee and ranged physical attack/skill damage. (Default: 0)
+#   MagicDefense            Magic defense of the monster, reduces magical skill damage. (Default: 0)
+#   Resistance              Physical resistance of the monster, reduces melee and ranged physical attack/skill damage. (Default: 0)
+#   MagicResistance         Magic resistance of the monster, reduces magical skill damage. (Default: 0)
+#   Str                     Strength which affects attack. (Default: 1)
+#   Agi                     Agility which affects flee. (Default: 1)
+#   Vit                     Vitality which affects defense. (Default: 1)
+#   Int                     Intelligence which affects magic attack. (Default: 1)
+#   Dex                     Dexterity which affects hit rate. (Default: 1)
+#   Luk                     Luck which affects perfect dodge/lucky flee/perfect flee/lucky dodge rate. (Default: 1)
+#   AttackRange             Attack range. (Default: 0)
+#   SkillRange              Skill cast range. (Default: 0)
+#   ChaseRange              Chase range. (Default: 0)
+#   Size                    Size. (Default: Small)
+#   Race                    Race. (Default: Formless)
+#   RaceGroups:             List of secondary groups the monster may be part of. (Optional)
+#     <group>: <value>      Group to toggle.
+#   Element                 Element. (Default: Neutral)
+#   ElementLevel            Level of element. (Default: 1)
+#   WalkSpeed               Walk speed. (Default: DEFAULT_WALK_SPEED)
+#   AttackDelay             Attack speed. (Default: 0)
+#   AttackMotion            Attack animation speed. (Default: 0)
+#   DamageMotion            Damage animation speed. (Default: 0)
+#   DamageTaken             Rate at which the monster will receive incoming damage. (Default: 100)
+#   Ai                      Aegis monster type AI behavior. (Default: 06)
+#   Class                   Aegis monster class. (Default: Normal)
+#   Modes:                  List of unique behavior not defined by AI, Class, or Attribute. (Optional)
+#     <mode>: <value>       Mode to toggle.
+#   MvpDrops:               List of possible MVP prize items. Max of MAX_MVP_DROP. (Optional)
+#     - Item                Item name.
+#       Rate                Drop rate of item. (Default: 1)
+#       RandomOptionGroup   Random Option Group applied to item on drop. (Default: None)
+#       Index               Index used for overwriting item. (Optional)
+#   Drops:                  List of possible normal item drops. Max of MAX_MOB_DROP. (Optional)
+#     - Item                Item name.
+#       Rate                Drop rate of item. (Default: 1)
+#       StealProtected      If the item is shielded from TF_STEAL. (Default: false)
+#       RandomOptionGroup   Random Option Group applied to item on drop. (Default: None)
+#       Index               Index used for overwriting item. (Optional)
+###########################################################################
+
+Header:
+  Type: MOB_DB
+  Version: 3
+
+Body:
+# This file is a part of rAthena.
+#   Copyright(C) 2021 rAthena Development Team
+#   https://rathena.org - https://github.com/rathena
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <http://www.gnu.org/licenses/>.
+#
+###########################################################################
+# Monster Database
+###########################################################################
+#
+# Monster Settings
+#
+###########################################################################
+# - Id                      Monster ID.
+#   AegisName               Server name to reference the monster in scripts and lookups, should use no spaces.
+#   Name                    Name in English.
+#   JapaneseName            Name in Japanese. (Default: 'Name' value)
+#   Level                   Level. (Default: 1)
+#   Hp                      Total HP. (Default: 1)
+#   Sp                      Total SP. (Default: 1)
+#   BaseExp                 Base experience gained. (Default: 0)
+#   JobExp                  Job experience gained. (Default: 0)
+#   MvpExp                  MVP experience gained. (Default: 0)
+#   Attack                  Minimum attack in pre-renewal and base attack in renewal. (Default: 0)
+#   Attack2                 Maximum attack in pre-renewal and base magic attack in renewal. (Default: 0)
+#   Defense                 Physical defense of the monster, reduces melee and ranged physical attack/skill damage. (Default: 0)
+#   MagicDefense            Magic defense of the monster, reduces magical skill damage. (Default: 0)
+#   Resistance              Physical resistance of the monster, reduces melee and ranged physical attack/skill damage. (Default: 0)
+#   MagicResistance         Magic resistance of the monster, reduces magical skill damage. (Default: 0)
+#   Str                     Strength which affects attack. (Default: 1)
+#   Agi                     Agility which affects flee. (Default: 1)
+#   Vit                     Vitality which affects defense. (Default: 1)
+#   Int                     Intelligence which affects magic attack. (Default: 1)
+#   Dex                     Dexterity which affects hit rate. (Default: 1)
+#   Luk                     Luck which affects perfect dodge/lucky flee/perfect flee/lucky dodge rate. (Default: 1)
+#   AttackRange             Attack range. (Default: 0)
+#   SkillRange              Skill cast range. (Default: 0)
+#   ChaseRange              Chase range. (Default: 0)
+#   Size                    Size. (Default: Small)
+#   Race                    Race. (Default: Formless)
+#   RaceGroups:             List of secondary groups the monster may be part of. (Optional)
+#     <group>: <value>      Group to toggle.
+#   Element                 Element. (Default: Neutral)
+#   ElementLevel            Level of element. (Default: 1)
+#   WalkSpeed               Walk speed. (Default: DEFAULT_WALK_SPEED)
+#   AttackDelay             Attack speed. (Default: 0)
+#   AttackMotion            Attack animation speed. (Default: 0)
+#   DamageMotion            Damage animation speed. (Default: 0)
+#   DamageTaken             Rate at which the monster will receive incoming damage. (Default: 100)
+#   Ai                      Aegis monster type AI behavior. (Default: 06)
+#   Class                   Aegis monster class. (Default: Normal)
+#   Modes:                  List of unique behavior not defined by AI, Class, or Attribute. (Optional)
+#     <mode>: <value>       Mode to toggle.
+#   MvpDrops:               List of possible MVP prize items. Max of MAX_MVP_DROP. (Optional)
+#     - Item                Item name.
+#       Rate                Drop rate of item. (Default: 1)
+#       RandomOptionGroup   Random Option Group applied to item on drop. (Default: None)
+#       Index               Index used for overwriting item. (Optional)
+#   Drops:                  List of possible normal item drops. Max of MAX_MOB_DROP. (Optional)
+#     - Item                Item name.
+#       Rate                Drop rate of item. (Default: 1)
+#       StealProtected      If the item is shielded from TF_STEAL. (Default: false)
+#       RandomOptionGroup   Random Option Group applied to item on drop. (Default: None)
+#       Index               Index used for overwriting item. (Optional)
+###########################################################################
+
+Header:
+  Type: MOB_DB
+  Version: 3
+
+Body:
+  - Id: 28301
+    AegisName: JT_HAZ_DRAGON_RED
+    Name: Red Dragon
+    Level: 250
+    Hp: 15000
+    BaseExp: 1200
+    JobExp: 1200
+    Attack: 4794
+    Attack2: 3670
+    Defense: 346
+    MagicDefense: 95
+    Str: 138
+    Agi: 149
+    Vit: 168
+    Int: 134
+    Dex: 319
+    Luk: 84
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Dragon
+    Element: Fire
+    ElementLevel: 4
+    WalkSpeed: 140
+    AttackDelay: 872
+    AttackMotion: 672
+    DamageMotion: 480
+    DamageTaken: 10
+    Ai: 02
+    Class: Boss
+    Modes:
+      Aggressive: true
+  - Id: 28345
+    AegisName: JT_HAZ_MIKASA
+    Name: Mikasa
+    Level: 100
+    Hp: 25000
+    BaseExp: 1200
+    JobExp: 1200
+    Attack: 794
+    Attack2: 67
+    Defense: 146
+    MagicDefense: 5
+    Str: 108
+    Agi: 49
+    Vit: 68
+    Int: 34
+    Dex: 119
+    Luk: 24
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Plant
+    Element: Water
+    ElementLevel: 1
+    WalkSpeed: 400
+    AttackDelay: 1872
+    AttackMotion: 672
+    DamageMotion: 480
+    Ai: 02
+    Modes:
+      Aggressive: true
+    Drops:
+      - Item: Jellopy
+        Rate: 7000
+      - Item: Knife_
+        Rate: 100
+      - Item: Sticky_Mucus
+        Rate: 400
+      - Item: Apple
+        Rate: 1000
+      - Item: Wing_Of_Fly
+        Rate: 500
+      - Item: Apple
+        Rate: 150
+      - Item: Unripe_Apple
+        Rate: 20
+      - Item: Poring_Card
+        Rate: 20
+        StealProtected: true
+  - Id: 28346
+    AegisName: JT_HAZ_MIKASA_ALT
+    Name: Mikasa
+    Level: 100
+    Hp: 25000
+    BaseExp: 1200
+    JobExp: 1200
+    Attack: 794
+    Attack2: 67
+    Defense: 146
+    MagicDefense: 5
+    Str: 108
+    Agi: 49
+    Vit: 68
+    Int: 34
+    Dex: 119
+    Luk: 24
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Plant
+    Element: Water
+    ElementLevel: 1
+    WalkSpeed: 400
+    AttackDelay: 1872
+    AttackMotion: 672
+    DamageMotion: 480
+    Ai: 02
+    Modes:
+      Aggressive: true
+    Drops:
+      - Item: Jellopy
+        Rate: 7000
+      - Item: Knife_
+        Rate: 100
+      - Item: Sticky_Mucus
+        Rate: 400
+      - Item: Apple
+        Rate: 1000
+      - Item: Wing_Of_Fly
+        Rate: 500
+      - Item: Apple
+        Rate: 150
+      - Item: Unripe_Apple
+        Rate: 20
+      - Item: Poring_Card
+        Rate: 20
+        StealProtected: true
+  - Id: 28330
+    AegisName: JT_HAZ_KIRITO
+    Name: Kirito
+    Level: 100
+    Hp: 25000
+    BaseExp: 1200
+    JobExp: 1200
+    Attack: 794
+    Attack2: 67
+    Defense: 146
+    MagicDefense: 5
+    Str: 108
+    Agi: 49
+    Vit: 68
+    Int: 34
+    Dex: 119
+    Luk: 24
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Plant
+    Element: Water
+    ElementLevel: 1
+    WalkSpeed: 400
+    AttackDelay: 1872
+    AttackMotion: 672
+    DamageMotion: 480
+    Ai: 02
+    Modes:
+      Aggressive: true
+    Drops:
+      - Item: Jellopy
+        Rate: 7000
+      - Item: Knife_
+        Rate: 100
+      - Item: Sticky_Mucus
+        Rate: 400
+      - Item: Apple
+        Rate: 1000
+      - Item: Wing_Of_Fly
+        Rate: 500
+      - Item: Apple
+        Rate: 150
+      - Item: Unripe_Apple
+        Rate: 20
+      - Item: Poring_Card
+        Rate: 20
+        StealProtected: true
+  - Id: 28310
+    AegisName: JT_HAZ_EREN
+    Name: Eren
+    Level: 100
+    Hp: 25000
+    BaseExp: 1200
+    JobExp: 1200
+    Attack: 794
+    Attack2: 67
+    Defense: 146
+    MagicDefense: 5
+    Str: 108
+    Agi: 49
+    Vit: 68
+    Int: 34
+    Dex: 119
+    Luk: 24
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Plant
+    Element: Water
+    ElementLevel: 1
+    WalkSpeed: 400
+    AttackDelay: 1872
+    AttackMotion: 672
+    DamageMotion: 480
+    Ai: 02
+    Modes:
+      Aggressive: true
+    Drops:
+      - Item: Jellopy
+        Rate: 7000
+      - Item: Knife_
+        Rate: 100
+      - Item: Sticky_Mucus
+        Rate: 400
+      - Item: Apple
+        Rate: 1000
+      - Item: Wing_Of_Fly
+        Rate: 500
+      - Item: Apple
+        Rate: 150
+      - Item: Unripe_Apple
+        Rate: 20
+      - Item: Poring_Card
+        Rate: 20
+        StealProtected: true
+  - Id: 28311
+    AegisName: JT_HAZ_EREN_ALT
+    Name: Eren
+    Level: 100
+    Hp: 25000
+    BaseExp: 1200
+    JobExp: 1200
+    Attack: 794
+    Attack2: 67
+    Defense: 146
+    MagicDefense: 5
+    Str: 108
+    Agi: 49
+    Vit: 68
+    Int: 34
+    Dex: 119
+    Luk: 24
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Plant
+    Element: Water
+    ElementLevel: 1
+    WalkSpeed: 400
+    AttackDelay: 1872
+    AttackMotion: 672
+    DamageMotion: 480
+    Ai: 02
+    Modes:
+      Aggressive: true
+    Drops:
+      - Item: Jellopy
+        Rate: 7000
+      - Item: Knife_
+        Rate: 100
+      - Item: Sticky_Mucus
+        Rate: 400
+      - Item: Apple
+        Rate: 1000
+      - Item: Wing_Of_Fly
+        Rate: 500
+      - Item: Apple
+        Rate: 150
+      - Item: Unripe_Apple
+        Rate: 20
+      - Item: Poring_Card
+        Rate: 20
+        StealProtected: true
+  - Id: 28289
+    AegisName: JT_HAZ_ASUNA
+    Name: Asuna
+    Level: 100
+    Hp: 25000
+    BaseExp: 1200
+    JobExp: 1200
+    Attack: 794
+    Attack2: 67
+    Defense: 146
+    MagicDefense: 5
+    Str: 108
+    Agi: 49
+    Vit: 68
+    Int: 34
+    Dex: 119
+    Luk: 24
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Plant
+    Element: Water
+    ElementLevel: 1
+    WalkSpeed: 400
+    AttackDelay: 1872
+    AttackMotion: 672
+    DamageMotion: 480
+    Ai: 02
+    Modes:
+      Aggressive: true
+    Drops:
+      - Item: Jellopy
+        Rate: 7000
+      - Item: Knife_
+        Rate: 100
+      - Item: Sticky_Mucus
+        Rate: 400
+      - Item: Apple
+        Rate: 1000
+      - Item: Wing_Of_Fly
+        Rate: 500
+      - Item: Apple
+        Rate: 150
+      - Item: Unripe_Apple
+        Rate: 20
+      - Item: Poring_Card
+        Rate: 20
+        StealProtected: true
+  - Id: 28288
+    AegisName: JT_HAZ_ALBEDO
+    Name: Albedo
+    Level: 100
+    Hp: 25000
+    BaseExp: 1200
+    JobExp: 1200
+    Attack: 794
+    Attack2: 67
+    Defense: 146
+    MagicDefense: 5
+    Str: 108
+    Agi: 49
+    Vit: 68
+    Int: 34
+    Dex: 119
+    Luk: 24
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Plant
+    Element: Water
+    ElementLevel: 1
+    WalkSpeed: 400
+    AttackDelay: 1872
+    AttackMotion: 672
+    DamageMotion: 480
+    Ai: 02
+    Modes:
+      Aggressive: true
+    Drops:
+      - Item: Jellopy
+        Rate: 7000
+      - Item: Knife_
+        Rate: 100
+      - Item: Sticky_Mucus
+        Rate: 400
+      - Item: Apple
+        Rate: 1000
+      - Item: Wing_Of_Fly
+        Rate: 500
+      - Item: Apple
+        Rate: 150
+      - Item: Unripe_Apple
+        Rate: 20
+      - Item: Poring_Card
+        Rate: 20
+        StealProtected: true
+
+
+####################################################### MINING ###################################################
+  - Id: 25103
+    AegisName: BLUECRYSTAL1
+    Name: Blue Crystal
+    Level: 1
+    Hp: 5
+    Attack: 1
+    Attack2: 1
+    Defense: 100
+    MagicDefense: 99
+    AttackRange: 1
+    SkillRange: 7
+    ChaseRange: 12
+    Size: Small
+    Race: Plant
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 1000
+    AttackDelay: 1
+    AttackMotion: 1
+    DamageMotion: 1
+    Modes:
+      IgnoreMagic: true
+      IgnoreMelee: true
+      IgnoreMisc: true
+      IgnoreRanged: true
+  - Id: 25104
+    AegisName: BLUECRYSTAL2
+    Name: Blue Crystal
+    Level: 1
+    Hp: 5
+    Attack: 1
+    Attack2: 1
+    Defense: 100
+    MagicDefense: 99
+    AttackRange: 1
+    SkillRange: 7
+    ChaseRange: 12
+    Size: Small
+    Race: Plant
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 1000
+    AttackDelay: 1
+    AttackMotion: 1
+    DamageMotion: 1
+    Modes:
+      IgnoreMagic: true
+      IgnoreMelee: true
+      IgnoreMisc: true
+      IgnoreRanged: true
+  - Id: 25105
+    AegisName: GREENCRYSTAL1
+    Name: Green Crystal
+    Level: 1
+    Hp: 5
+    Attack: 1
+    Attack2: 1
+    Defense: 100
+    MagicDefense: 99
+    AttackRange: 1
+    SkillRange: 7
+    ChaseRange: 12
+    Size: Small
+    Race: Plant
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 1000
+    AttackDelay: 1
+    AttackMotion: 1
+    DamageMotion: 1
+    Modes:
+      IgnoreMagic: true
+      IgnoreMelee: true
+      IgnoreMisc: true
+      IgnoreRanged: true
+  - Id: 25106
+    AegisName: GREENCRYSTAL2
+    Name: Green Crystal
+    Level: 1
+    Hp: 5
+    Attack: 1
+    Attack2: 1
+    Defense: 100
+    MagicDefense: 99
+    AttackRange: 1
+    SkillRange: 7
+    ChaseRange: 12
+    Size: Small
+    Race: Plant
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 1000
+    AttackDelay: 1
+    AttackMotion: 1
+    DamageMotion: 1
+    Modes:
+      IgnoreMagic: true
+      IgnoreMelee: true
+      IgnoreMisc: true
+      IgnoreRanged: true
+  - Id: 25107
+    AegisName: HIGHCRYSTAL1
+    Name: High Crystal
+    Level: 1
+    Hp: 5
+    Attack: 1
+    Attack2: 1
+    Defense: 100
+    MagicDefense: 99
+    AttackRange: 1
+    SkillRange: 7
+    ChaseRange: 12
+    Size: Small
+    Race: Plant
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 1000
+    AttackDelay: 1
+    AttackMotion: 1
+    DamageMotion: 1
+    Modes:
+      IgnoreMagic: true
+      IgnoreMelee: true
+      IgnoreMisc: true
+      IgnoreRanged: true
+  - Id: 25108
+    AegisName: HIGHCRYSTAL2
+    Name: High Crystal
+    Level: 1
+    Hp: 5
+    Attack: 1
+    Attack2: 1
+    Defense: 100
+    MagicDefense: 99
+    AttackRange: 1
+    SkillRange: 7
+    ChaseRange: 12
+    Size: Small
+    Race: Plant
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 1000
+    AttackDelay: 1
+    AttackMotion: 1
+    DamageMotion: 1
+    Modes:
+      IgnoreMagic: true
+      IgnoreMelee: true
+      IgnoreMisc: true
+      IgnoreRanged: true
+  - Id: 25109
+    AegisName: REDCRYSTAL1
+    Name: Red Crystal
+    Level: 1
+    Hp: 5
+    Attack: 1
+    Attack2: 1
+    Defense: 100
+    MagicDefense: 99
+    AttackRange: 1
+    SkillRange: 7
+    ChaseRange: 12
+    Size: Small
+    Race: Plant
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 1000
+    AttackDelay: 1
+    AttackMotion: 1
+    DamageMotion: 1
+    Modes:
+      IgnoreMagic: true
+      IgnoreMelee: true
+      IgnoreMisc: true
+      IgnoreRanged: true
+  - Id: 25110
+    AegisName: REDCRYSTAL2
+    Name: Red Crystal
+    Level: 1
+    Hp: 5
+    Attack: 1
+    Attack2: 1
+    Defense: 100
+    MagicDefense: 99
+    AttackRange: 1
+    SkillRange: 7
+    ChaseRange: 12
+    Size: Small
+    Race: Plant
+    Element: Earth
+    ElementLevel: 1
+    WalkSpeed: 1000
+    AttackDelay: 1
+    AttackMotion: 1
+    DamageMotion: 1
+    Modes:
+      IgnoreMagic: true
+      IgnoreMelee: true
+      IgnoreMisc: true
+      IgnoreRanged: true
+
+##############################OFFICIAL MOB######################################################
+  - Id: 3826
+    AegisName: E16_2_SEYREN
+    Name: YSF01Seyren
+    JapaneseName: YSF01 Seyren
+    Level: 189
+    Hp: 14400000
+    BaseExp: 45000000
+    JobExp: 22500000
+    MvpExp: 60000000
+    Attack: 8489
+    Attack2: 2615
+    Defense: 800
+    MagicDefense: 47
+    Str: 270
+    Agi: 78
+    Vit: 252
+    Int: 189
+    Dex: 492
+    Luk: 76
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demihuman
+    Element: Fire
+    ElementLevel: 4
+    WalkSpeed: 70
+    AttackMotion: 384
+    DamageTaken: 30
+    Ai: 09
+    Class: Boss
+    Modes:
+      ChangeChase: true
+      Mvp: true
+    Drops:
+      - Item: Oridecon
+        Rate: 10000
+      - Item: Elunium
+        Rate: 10000
+      - Item: Brigan
+        Rate: 10000
+      - Item: Patriotism_Marks
+        Rate: 10000
+      - Item: YSF01_Plate
+        Rate: 500
+      - Item: YSF01_Manteau
+        Rate: 500
+      - Item: YSF01_Greave
+        Rate: 500
+########################## OGH HARD ################################
+  - Id: 3139
+    AegisName: MG_ZOMBIE_H
+    Name: Howling Butler
+    Level: 160
+    Hp: 271000
+    BaseExp: 13322
+    JobExp: 17596
+    Attack: 3986
+    Attack2: 5877
+    Defense: 15
+    MagicDefense: 15
+    Str: 44
+    Agi: 22
+    Vit: 77
+    Int: 25
+    Dex: 88
+    Luk: 22
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 1
+    WalkSpeed: 400
+    AttackDelay: 2612
+    AttackMotion: 912
+    DamageMotion: 288
+    Ai: 04
+    Drops:
+      - Item: Polluted_Spell
+        Rate: 70
+      - Item: White_Jewel
+        Rate: 500
+      - Item: Sticky_Mucus
+        Rate: 1000
+      - Item: Coagulated_Spell
+        Rate: 20
+      - Item: Glast_Horrendous_Mouth
+        Rate: 1000
+      - Item: Glast_Decayed_Nail
+        Rate: 1000
+        StealProtected: true
+  - Id: 3140
+    AegisName: MG_WRAITH_H
+    Name: Resentmented Maid
+    Level: 163
+    Hp: 200336
+    BaseExp: 13998
+    JobExp: 18474
+    Attack: 1777
+    Attack2: 2576
+    Defense: 80
+    MagicDefense: 200
+    Str: 16
+    Agi: 26
+    Vit: 30
+    Int: 115
+    Dex: 79
+    Luk: 5
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Undead
+    Element: Undead
+    ElementLevel: 4
+    WalkSpeed: 300
+    AttackDelay: 1816
+    AttackMotion: 576
+    DamageMotion: 240
+    Ai: 21
+    Drops:
+      - Item: Glast_Decayed_Nail
+        Rate: 1000
+      - Item: Glast_Horrendous_Mouth
+        Rate: 1000
+      - Item: Coagulated_Spell
+        Rate: 20
+      - Item: Wedding_Veil
+        Rate: 100
+      - Item: Crystal_Jewel_
+        Rate: 100
+      - Item: Crystal_Mirror
+        Rate: 500
+        StealProtected: true
+  - Id: 3141
+    AegisName: MG_GHOUL_H
+    Name: Suffering Chamberlain
+    Level: 162
+    Hp: 416200
+    BaseExp: 14222
+    JobExp: 18772
+    Attack: 4994
+    Attack2: 7366
+    Defense: 30
+    MagicDefense: 30
+    Str: 88
+    Agi: 44
+    Vit: 88
+    Int: 21
+    Dex: 95
+    Luk: 44
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Undead
+    Element: Undead
+    ElementLevel: 2
+    WalkSpeed: 250
+    AttackDelay: 2456
+    AttackMotion: 912
+    DamageMotion: 504
+    Ai: 04
+    Drops:
+      - Item: Polluted_Spell
+        Rate: 70
+      - Item: Glast_Decayed_Nail
+        Rate: 1000
+      - Item: Glast_Horrendous_Mouth
+        Rate: 1000
+      - Item: Coagulated_Spell
+        Rate: 100
+      - Item: Oridecon_Stone
+        Rate: 100
+      - Item: Skul_Ring
+        Rate: 100
+      - Item: Old_White_Cloth
+        Rate: 1000
+        StealProtected: true
+  - Id: 3142
+    AegisName: MG_ARCLOUSE_H
+    Name: Muck Worm
+    Level: 167
+    Hp: 161622
+    BaseExp: 100
+    JobExp: 100
+    Attack: 2216
+    Attack2: 3213
+    Defense: 121
+    MagicDefense: 36
+    Str: 60
+    Agi: 103
+    Vit: 45
+    Int: 35
+    Dex: 172
+    Luk: 15
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Insect
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 100
+    AttackDelay: 960
+    AttackMotion: 500
+    DamageMotion: 480
+    Ai: 09
+    Modes:
+      Detector: true
+    Drops:
+      - Item: Glast_Decayed_Nail
+        Rate: 1000
+      - Item: Glast_Horrendous_Mouth
+        Rate: 1000
+      - Item: Coagulated_Spell
+        Rate: 10
+      - Item: Round_Shell
+        Rate: 3000
+      - Item: Great_Nature
+        Rate: 100
+      - Item: Polluted_Spell
+        Rate: 10
+  - Id: 3143
+    AegisName: MG_RAYDRIC_H
+    Name: Corrupted Guard
+    Level: 165
+    Hp: 368160
+    BaseExp: 16306
+    JobExp: 7638
+    Attack: 5391
+    Attack2: 7924
+    Defense: 89
+    MagicDefense: 15
+    Str: 159
+    Agi: 87
+    Vit: 66
+    Int: 33
+    Dex: 106
+    Luk: 27
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demihuman
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 150
+    AttackDelay: 824
+    AttackMotion: 780
+    DamageMotion: 420
+    Ai: 09
+    Drops:
+      - Item: Glast_Decayed_Nail
+        Rate: 1000
+      - Item: Glast_Horrendous_Mouth
+        Rate: 1000
+      - Item: Coagulated_Spell
+        Rate: 20
+      - Item: Brigan
+        Rate: 3000
+      - Item: Elunium
+        Rate: 50
+      - Item: Plate_Armor
+        Rate: 200
+        StealProtected: true
+  - Id: 3144
+    AegisName: MG_RAYDRIC_ARCHER_H
+    Name: Wandering Ranger
+    Level: 166
+    Hp: 288740
+    BaseExp: 14248
+    JobExp: 10314
+    Attack: 6444
+    Attack2: 9557
+    Defense: 63
+    MagicDefense: 40
+    Str: 53
+    Agi: 24
+    Vit: 40
+    Int: 15
+    Dex: 156
+    Luk: 30
+    AttackRange: 9
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Medium
+    Race: Demon
+    Element: Dark
+    ElementLevel: 2
+    WalkSpeed: 200
+    AttackDelay: 1152
+    AttackMotion: 1152
+    DamageMotion: 480
+    Ai: 05
+    Modes:
+      Detector: true
+    Drops:
+      - Item: Glast_Decayed_Nail
+        Rate: 1000
+      - Item: Glast_Horrendous_Mouth
+        Rate: 1000
+      - Item: Coagulated_Spell
+        Rate: 20
+      - Item: Brigan
+        Rate: 3000
+      - Item: Elunium
+        Rate: 50
+      - Item: Tights
+        Rate: 200
+        StealProtected: true
+  - Id: 3145
+    AegisName: MG_KNIGHT_OF_ABYSS_H
+    Name: Fallen White Knight
+    Level: 172
+    Hp: 451578
+    BaseExp: 18584
+    JobExp: 18232
+    Attack: 5413
+    Attack2: 7973
+    Defense: 102
+    MagicDefense: 50
+    Str: 121
+    Agi: 55
+    Vit: 99
+    Int: 70
+    Dex: 126
+    Luk: 37
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Demihuman
+    Element: Dark
+    ElementLevel: 4
+    WalkSpeed: 300
+    AttackDelay: 1500
+    AttackMotion: 500
+    DamageMotion: 1000
+    Ai: 21
+    Drops:
+      - Item: Polluted_Spell
+        Rate: 70
+      - Item: Glast_Decayed_Nail
+        Rate: 2000
+      - Item: Glast_Horrendous_Mouth
+        Rate: 2000
+      - Item: Coagulated_Spell
+        Rate: 20
+      - Item: Reins
+        Rate: 5000
+      - Item: Patriotism_Marks
+        Rate: 10
+      - Item: Full_Plate_Armor
+        Rate: 200
+        StealProtected: true
+  - Id: 3146
+    AegisName: MG_KHALITZBURG_H
+    Name: Complaining Khalitzburg
+    Level: 173
+    Hp: 473702
+    BaseExp: 17542
+    JobExp: 16128
+    Attack: 4774
+    Attack2: 7014
+    Defense: 125
+    MagicDefense: 10
+    Str: 121
+    Agi: 142
+    Vit: 55
+    Int: 81
+    Dex: 105
+    Luk: 32
+    AttackRange: 1
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Undead
+    Element: Undead
+    ElementLevel: 1
+    WalkSpeed: 350
+    AttackDelay: 528
+    AttackMotion: 1000
+    DamageMotion: 396
+    Ai: 21
+    Drops:
+      - Item: Glast_Decayed_Nail
+        Rate: 2000
+      - Item: Glast_Horrendous_Mouth
+        Rate: 2000
+      - Item: Polluted_Spell
+        Rate: 70
+      - Item: Elunium
+        Rate: 50
+      - Item: Patriotism_Marks
+        Rate: 10
+      - Item: Lapier
+        Rate: 300
+        StealProtected: true
+  - Id: 3147
+    AegisName: MG_BLOODY_KNIGHT_H
+    Name: Cursed Knight
+    Level: 173
+    Hp: 493502
+    BaseExp: 20448
+    JobExp: 24070
+    Attack: 3314
+    Attack2: 4819
+    Defense: 122
+    MagicDefense: 300
+    Str: 132
+    Agi: 55
+    Vit: 89
+    Int: 151
+    Dex: 137
+    Luk: 45
+    AttackRange: 3
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Formless
+    Element: Dark
+    ElementLevel: 4
+    WalkSpeed: 250
+    AttackDelay: 828
+    AttackMotion: 528
+    DamageMotion: 192
+    Ai: 21
+    Drops:
+      - Item: Glast_Decayed_Nail
+        Rate: 2000
+      - Item: Glast_Horrendous_Mouth
+        Rate: 2000
+      - Item: Polluted_Spell
+        Rate: 70
+      - Item: Brigan
+        Rate: 5000
+      - Item: Broad_Sword
+        Rate: 100
+      - Item: Two_Hand_Sword
+        Rate: 100
+        StealProtected: true
+  - Id: 3148
+    AegisName: MG_M_UNDEAD_KNIGHT_H
+    Name: Agony Of Royal Knight
+    Level: 175
+    Hp: 1900070
+    BaseExp: 160018
+    JobExp: 148702
+    Attack: 5653
+    Attack2: 8310
+    Defense: 80
+    MagicDefense: 150
+    Str: 165
+    Agi: 82
+    Vit: 110
+    Int: 122
+    Dex: 164
+    Luk: 52
+    AttackRange: 2
+    SkillRange: 14
+    ChaseRange: 16
+    Size: Large
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 4
+    WalkSpeed: 170
+    AttackDelay: 140
+    AttackMotion: 384
+    DamageMotion: 288
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Polluted_Spell
+        Rate: 70
+      - Item: Glast_Decayed_Nail
+        Rate: 5000
+      - Item: Glast_Horrendous_Mouth
+        Rate: 5000
+      - Item: Coagulated_Spell
+        Rate: 20
+      - Item: Alca_Bringer
+        Rate: 10
+      - Item: Claymore
+        Rate: 100
+      - Item: Halberd
+        Rate: 200
+        StealProtected: true
+      - Item: UndeadKnightM_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3149
+    AegisName: MG_F_UNDEAD_KNIGHT_H
+    Name: Grudge Of Royal Knight
+    Level: 175
+    Hp: 1969020
+    BaseExp: 159672
+    JobExp: 132436
+    Attack: 5274
+    Attack2: 7746
+    Defense: 80
+    MagicDefense: 180
+    Str: 155
+    Agi: 88
+    Vit: 110
+    Int: 135
+    Dex: 154
+    Luk: 59
+    AttackRange: 2
+    SkillRange: 14
+    ChaseRange: 16
+    Size: Large
+    Race: Demihuman
+    Element: Neutral
+    ElementLevel: 4
+    WalkSpeed: 170
+    AttackDelay: 140
+    AttackMotion: 384
+    DamageMotion: 288
+    Ai: 21
+    Class: Boss
+    Drops:
+      - Item: Polluted_Spell
+        Rate: 70
+      - Item: Glast_Decayed_Nail
+        Rate: 5000
+      - Item: Glast_Horrendous_Mouth
+        Rate: 5000
+      - Item: Coagulated_Spell
+        Rate: 20
+      - Item: Claymore
+        Rate: 100
+      - Item: Holy_Avenger
+        Rate: 50
+        StealProtected: true
+      - Item: UndeadKnightF_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3150
+    AegisName: MG_AMDARAIS_H
+    Name: Realized Amdarias
+    Level: 180
+    Hp: 42900000
+    BaseExp: 1291320
+    JobExp: 1416730
+    MvpExp: 472831
+    Attack: 8899
+    Attack2: 13131
+    Defense: 30
+    MagicDefense: 40
+    Str: 255
+    Agi: 39
+    Vit: 90
+    Int: 166
+    Dex: 169
+    Luk: 20
+    AttackRange: 2
+    SkillRange: 10
+    ChaseRange: 12
+    Size: Large
+    Race: Undead
+    Element: Undead
+    ElementLevel: 4
+    WalkSpeed: 200
+    AttackDelay: 1152
+    AttackMotion: 1152
+    DamageMotion: 576
+    Ai: 21
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Magic_Card_Album
+        Rate: 5000
+      - Item: Old_Violet_Box
+        Rate: 10000
+      - Item: Yggdrasilberry
+        Rate: 10000
+    Drops:
+      - Item: Polluted_Spell
+        Rate: 1000
+      - Item: Temporal_Crystal
+        Rate: 5000
+      - Item: Death_Guidance
+        Rate: 1000
+      - Item: Patriotism_Marks
+        Rate: 10000
+        StealProtected: true
+      - Item: C_Khalitzburg_KN_Helm
+        Rate: 40
+        StealProtected: true
+      - Item: AmdaraisH_Card
+        Rate: 1
+        StealProtected: true
+  - Id: 3151
+    AegisName: MG_CORRUPTION_ROOT_H
+    Name: Corrupted Soul
+    Level: 180
+    Hp: 18200000
+    BaseExp: 1449977
+    JobExp: 1904239
+    MvpExp: 449997
+    Attack: 3460
+    Attack2: 5015
+    Defense: 333
+    MagicDefense: 333
+    Str: 201
+    Agi: 20
+    Vit: 90
+    Int: 201
+    Dex: 201
+    Luk: 20
+    AttackRange: 3
+    SkillRange: 14
+    ChaseRange: 12
+    Size: Large
+    Race: Demon
+    Element: Earth
+    ElementLevel: 2
+    WalkSpeed: 170
+    AttackDelay: 854
+    AttackMotion: 2016
+    DamageMotion: 480
+    Ai: 10
+    Class: Boss
+    Modes:
+      Mvp: true
+    MvpDrops:
+      - Item: Yggdrasilberry
+        Rate: 5500
+      - Item: Old_Card_Album
+        Rate: 5000
+      - Item: Old_Violet_Box
+        Rate: 10000
+    Drops:
+      - Item: Polluted_Spell
+        Rate: 1000
+      - Item: Temporal_Crystal
+        Rate: 5000
+      - Item: Alchemy_Glove
+        Rate: 1000
+      - Item: Will_Of_Darkness_
+        Rate: 10000
+        StealProtected: true
+      - Item: CorruptionRootH_Card
+        Rate: 1
+        StealProtected: true
